@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FEMSAFE Contacts</title>
+
+<link rel="stylesheet" href="css/contacts.css">
+<link rel="preload" href="fonts/Poppins-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+  <img src="images/shieldpro.png" class="logo-icon">
+  SHESAFE
+</div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-links" id="navLinks">
+
+    <a href="dashboard.html" class="nav-item ">
+      <span class="nav-icon">🏠︎</span>
+      Dashboard
+    </a>
+
+    <a href="contacts.html" class="nav-item active">
+      <span class="nav-icon">☎</span>
+      Contacts
+    </a>
+
+    <button onclick="logout()" class="logout-btn">
+    ➜] Logout
+  </button>
+
+  </div>
+</nav>
+
+<!-- MAIN -->
+<section class="main">
+
+  <!-- Header -->
+  <div class="contacts-header">
+    <div>
+      <h2>Emergency Contacts</h2>
+      <p>Manage your trusted contacts</p>
+    </div>
+
+    <button class="add-btn" onclick="showForm()">
+      + Add Contact
+    </button>
+  </div>
+
+  <!-- Form -->
+  <div id="contactForm" class="contact-form hidden">
+    <h3>Add New Contact</h3>
+
+    <label>Name</label>
+    <input type="text" id="contactName" placeholder="Enter contact name">
+
+    <label>Relationship</label>
+    <select id="contactRelation">
+      <option value="">Select relationship</option>
+      <option>👪Family</option>
+      <option>👩‍💻Friend</option>
+      <option>🧑‍🎓Colleague</option>
+      <option>👮Police</option>
+  </select>
+
+    <label>Phone Number</label>
+    <input type="tel" id="contactPhone" placeholder="Enter phone number">
+
+    <p id="formError" style="color:red; text-align:center;"></p>
+
+    <div class="form-actions">
+      <button type="button" onclick="hideForm()" class="cancel-btn">
+       Cancel
+      </button>
+
+       <button type="button" onclick="saveContact()" class="save-btn">
+       Add Contact
+    </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-box">
+    <div class="icon">👥</div>
+    <h3>No contacts yet</h3>
+    <p>Add emergency contacts to get started</p>
+
+    <button class="add-btn" onclick="showForm()">
+      + Add Your First Contact
+    </button>
+  </div>
+  <div id="contactsList"></div>
+  <div class="info-note">
+    ⭐ Contacts marked as shortcuts will appear on dashboard.
+  </div>
+
+</section>
+
+<script src="js/contacts.js"></script>
+</body>
+</html>

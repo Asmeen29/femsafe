@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheSafe - Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url("images/fem.png") no-repeat center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;      
+            padding: 20px;
+        }
+
+        .register-box {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 25px 32px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        h2 {
+            color: #7a2d1d;
+            margin-bottom: 9px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-style: italic;
+            color: #592608;
+            margin-bottom: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #7a2d1d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5c1f14;
+        }
+
+        .links {
+            margin-top: 18px;
+            font-size: 16px;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #7a2d1d;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .error-box {
+            background: #ffe6e6;
+            color: #c0392b;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 768px) {
+            .register-box {
+                padding: 20px;
+                width: 90%;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            .subtitle {
+                font-size: 15px;
+            }
+            input, button {
+                font-size: 16px;
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-box {
+                width: 100%;
+                padding: 18px;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            .subtitle {
+                font-size: 14px;
+            }
+            input, button {
+                font-size: 15px;
+                padding: 10px;
+            }
+            .links {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-box">
+    <h2>SheSafe💌</h2>
+    <p class="subtitle">Create your safety account</p>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <input type="text" id="fullName" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email Address" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+    <input type="text" id="pin" placeholder="Emergency PIN (4-digit)" maxlength="4" inputmode="numeric" required>
+
+    <button onclick="register()">Create Account</button>
+
+    <div class="links">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<script>
+    function register() {
+        const name = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const password = document.getElementById("password").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+        const pin = document.getElementById("pin").value.trim();
+        const errorBox = document.getElementById("errorBox");
+
+        errorBox.style.display = "none";
+
+        if (!name || !email || !password || !confirmPassword || !pin) {
+            errorBox.innerText = "Please fill in all fields";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            errorBox.innerText = "Passwords do not match";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        if (!/^\d{4}$/.test(pin)) {
+            errorBox.innerText = "PIN must be exactly 4 digits";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        const userExists = users.some(user => user.email === email);
+        if (userExists) {
+            errorBox.innerText = "Email is already registered";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        const newUser = { name, email, password, pin };
+        users.push(newUser);
+        localStorage.setItem("users", JSON.stringify(users));
+
+        localStorage.setItem("loggedInUser", JSON.stringify(newUser));
+        window.location.href = "dashboard.html";
+
+    }
+</script>
+
+</body>
+</html>

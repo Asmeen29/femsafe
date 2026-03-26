@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHESAFE Dashboard</title>
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="preload" href="fonts/Poppins-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+  <img src="images/shieldpro.png" class="logo-icon">
+  SHESAFE
+</div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <div class="nav-links" id="navLinks">
+
+    <a href="dashboard.html" class="nav-item active">
+      <span class="nav-icon">🏠︎</span>
+      Dashboard
+    </a>
+
+    <a href="contacts.html" class="nav-item ">
+      <span class="nav-icon">☎</span>
+      Contacts
+    </a>
+
+    <button onclick="logout()" class="logout-btn">
+    ➜] Logout
+  </button>
+
+  </div>
+</nav>
+
+
+<!-- MAIN -->
+<section class="main">
+  
+  <div class="welcome-box">
+  <h2>Welcome User 💕</h2>
+  <p>Empowering you with care, confidence, security and Your safety hub is active.</p>
+</div>
+
+  <!-- ALERT BUTTON -->
+  <div class="alert-center">
+   <div class="danger-btn" onclick="showAlertPopup()">
+  <div class="danger-inner">
+    I AM IN <br> DANGER
+  </div>
+</div>
+
+    <p class="alert-text">
+      Quickly triggers alerts to your emergency contacts
+    </p>
+  </div>
+
+  <!-- TWO BARS -->
+  <div class="two-bars">
+
+    <!-- LEFT -->
+    <div class="bar">
+      <h3>Quick Actions</h3>
+
+      <div class="action-grid">
+        <button class="action-btn fake" onclick="openFakeCall()">
+          📞 Fake Call
+        </button>
+
+       <button class="action-btn police" onclick="callPolice()">
+          🚨 Call Police
+       </button>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="bar pink-bar">
+      <h3>Safety Message</h3>
+      <p>
+        Stay alert. Trust instincts. Move to safe crowded areas.
+      </p>
+    </div>
+  </div>
+
+<div class="bar emergency-bar">
+  <h3 >Emergency contact Shortcuts</h3>
+
+  <div id="shortcutContacts" class="action-grid">
+    <!-- contacts will appear here -->
+  </div>
+</div>
+<div class="siren-section">
+
+  <!-- LEFT IMAGE -->
+  <div class="siren-girl">
+    <img src="images/girl.png" alt="Safety Assistant">
+  </div>
+
+  <!-- RIGHT SIREN BOX -->
+  <div class="siren-box">
+
+    <div class="siren-title">
+     <img src="images/siren.png" class="siren-icon">
+    <h3>Siren Sound</h3>
+    </div>
+
+    <button id="sirenBtn" onclick="startSiren()">
+      🚨 EMERGENCY SIREN
+    </button>
+
+    <button id="stopBtn" onclick="stopSiren()" style="display:none;">
+      ⛔ STOP
+    </button>
+  </div>
+</div>
+
+<audio id="sirenSound" src="sounds/siren.mp3" loop></audio>
+
+<!-- ALERT HISTORY -->
+<div class="history-wrapper">
+
+  <!-- ALERT HISTORY -->
+  <div class="history-section">
+    <h2>Alert History</h2>
+
+    <button onclick="clearHistory()" class="clear-btn">
+      Clear History
+    </button>
+
+    <ul id="alertHistory"></ul>
+  </div>
+
+  <!-- SAFETY GUIDELINES -->
+  <div class="guidelines-box">
+    <h2 class="guide-title">
+     <img src="images/pink.png" class="guide-icon">
+      Safety Guidelines
+    </h2>
+
+    <div class="guide-card">
+      <div class="guide-num">1</div>
+      <div>
+        <h4>Public Awareness</h4>
+        <p>Avoid using headphones in dark or isolated areas.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-num">2</div>
+      <div>
+        <h4>Travel Safety</h4>
+        <p>Share live location with trusted contacts while traveling.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-num">3</div>
+      <div>
+        <h4>Quick Escape</h4>
+        <p>Identify safe spots like stores or police stations.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-num">4</div>
+      <div>
+        <h4>Digital Footprint</h4>
+        <p>Avoid posting live location updates online.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ALERT POPUP -->
+<div id="alertPopup" class="alert-popup">
+  <div class="alert-card">
+    <div class="alert-icon">⚠</div>
+    <h2 class="alert-title">ALERTS SENT!</h2>
+
+<p class="alert-main-text">
+Your current location and emergency status have been shared to nearby police authorities.
+</p>
+
+<p class="alert-sub-text">
+Wait for help or move to a crowded area if possible.
+</p>
+
+<button onclick="closeAlertPopup()" class="safe-btn">
+I AM SAFE NOW
+</button>
+  </div>
+</div>
+
+<!-- FAKE CALL SCREEN -->
+<div id="fakeCallScreen" class="fake-call-screen">
+
+  <div class="fake-avatar">
+  <img src="images/user.png" class="avatar-img">
+  </div>
+
+  <h1 id="callerName" class="fake-name">Dad</h1>
+  <p id="callStatus" class="fake-status">Mobile calling...</p>
+
+  <!-- INCOMING BUTTONS -->
+  <div class="fake-buttons" id="incomingButtons">
+
+  <button class="fake-btn decline-btn" onclick="endFakeCall()">
+  <img src="images/redcall.png">
+  </button>
+
+  <button class="fake-btn accept-btn" onclick="acceptCall()">
+  <img src="images/greencall.png">
+  </button>
+  </div>
+
+  <div class="fake-labels" id="incomingLabels">
+    <span>DECLINE</span>
+    <span>ACCEPT</span>
+  </div>
+
+  <!-- ACTIVE CALL -->
+  <div id="activeCall" class="active-call" style="display:none;">
+  <button class="end-call-btn" onclick="endFakeCall()">
+    <img src="images/redcall.png">
+  </button>
+</div>
+</div>
+
+<audio id="ringtone" src="sounds/ringtone.mp3" loop></audio>
+<audio id="callVoice" src="sounds/sound.mp3" ></audio>
+
+<!-- PIN MODAL -->
+<div id="pinModal" class="pin-modal">
+  <div class="pin-glass">
+
+    <h2>Verify PIN</h2>
+    <p class="pin-sub">Enter your 4-digit security code</p>
+
+    <div class="pin-inputs">
+      <input maxlength="1" class="pin-digit">
+      <input maxlength="1" class="pin-digit">
+      <input maxlength="1" class="pin-digit">
+      <input maxlength="1" class="pin-digit">
+    </div>
+
+    <button class="pin-confirm" onclick="verifyPin()">CONFIRM</button>
+    <button class="pin-cancel" onclick="closePinModal()">Cancel</button>
+
+    <p id="pinError" class="pin-error"></p>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-content">
+
+    <!-- Shield Icon -->
+    <img src="images/rose.png" class="footer-icon">
+
+    <!-- Developer -->
+    <p class="footer-dev">Developed by Asmeen</p>
+
+    <!-- Copyright -->
+    <p class="footer-copy">
+      © 2025 ASMEEN | Women Safety Alert System
+    </p>
+
+    <!-- Credits -->
+    <p class="footer-note">
+      Image Credits: Pinterest (For educational purpose only)
+    </p>
+
+    <p class="footer-note">
+      Made for public awareness & educational use
+    </p>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
